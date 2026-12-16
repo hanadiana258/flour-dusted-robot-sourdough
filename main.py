@@ -471,6 +471,9 @@ def draw_foreground():
                          (690, 792, 46, 14), (660, 788, 30, 10),
                          (512, 800, 40, 10)):
         fill_ellipse(x, y, rx, ry, FLOUR)
+    # subtle flour puff drifting near the robot's base
+    blend_ellipse(458, 784, 22, 9, FLOUR, 0.32)
+    blend_ellipse(476, 776, 13, 7, FLOUR, 0.24)
     # stray flour bits
     for x, y, r in ((250, 400, 4), (770, 430, 4), (330, 250, 3),
                     (700, 240, 3), (260, 600, 3), (760, 640, 3)):
