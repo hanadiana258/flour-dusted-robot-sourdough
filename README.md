@@ -1,3 +1,5 @@
+![Loaf Achieved badge](https://make.fun/badge/u-bryanphan-loaf-achieved-a-flour-dusted-robot-s-fd7d35c7.svg) ![entry](https://make.fun/badge/u-bryanphan-loaf-achieved-a-flour-dusted-robot-s-fd7d35c7/hanadiana258/flour-dusted-robot-sourdough.svg)
+
 # Loaf Achieved: A Flour-Dusted Robot's First Sourdough
 
 This repository renders a 1024x1024 piece of pixel art showing a flour-dusted robot baker proudly holding up its very first sourdough loaf. The scene takes place in a cozy kitchen, where a warm oven glows behind the robot and a smoke detector looks mildly alarmed. Wearing a red apron, the robot presents a golden, scored loaf stamped "no. 1" while flour drifts across the counter. Everything is drawn procedurally by a standard-library-only Python renderer in `main.py`, with no external assets, dependencies, or randomness.
