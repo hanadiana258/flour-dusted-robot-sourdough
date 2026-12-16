@@ -1,6 +1,6 @@
 # Loaf Achieved: A Flour-Dusted Robot's First Sourdough
 
-A 1024x1024 pixel-art scene of a proud, flour-dusted robot baker lifting its first sourdough loaf. Set in a warm kitchen with a glowing oven and an alarmed smoke detector, the robot wears a red apron and dusts the counter with flour as it presents a golden, scored loaf marked "no. 1". The entire image is rendered by a deterministic, stdlib-only Python rasterizer in `main.py` — no external libraries, assets, or randomness.
+This repository renders a 1024x1024 piece of pixel art showing a flour-dusted robot baker proudly holding up its very first sourdough loaf. The scene takes place in a cozy kitchen, where a warm oven glows behind the robot and a smoke detector looks mildly alarmed. Wearing a red apron, the robot presents a golden, scored loaf stamped "no. 1" while flour drifts across the counter. Everything is drawn procedurally by a standard-library-only Python renderer in `main.py`, with no external assets, dependencies, or randomness.
 
 ## Run
 
@@ -8,8 +8,8 @@ A 1024x1024 pixel-art scene of a proud, flour-dusted robot baker lifting its fir
 python3 main.py
 ```
 
-This writes a deterministic 1024x1024 PNG to `/output/entry.png`.
+Running the script writes a deterministic 1024x1024 PNG image to `/output/entry.png`.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE) for details.
