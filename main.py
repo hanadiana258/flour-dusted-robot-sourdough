@@ -440,8 +440,13 @@ def draw_loaf():
     for x, y, r in ((432, 232, 5), (476, 214, 4), (540, 224, 5), (600, 250, 4)):
         fill_ellipse(x, y, r, r, FLOUR)
     # tiny loaf label
-    tw = text_width("no. 1", 5, 0)
-    draw_text(512 - tw // 2, 312, "no. 1", 5, LOAF_TEXT, 0)
+    tw = text_width("no. 1", 6, 0)
+    tx = 512 - tw // 2
+    ty = 312
+    for ox, oy in ((-2, 0), (2, 0), (0, -2), (0, 2),
+                   (-2, -2), (2, -2), (-2, 2), (2, 2)):
+        draw_text(tx + ox, ty + oy, "no. 1", 6, DARK, 0)
+    draw_text(tx, ty, "no. 1", 6, LOAF_TEXT, 0)
 
 
 def draw_hands():
