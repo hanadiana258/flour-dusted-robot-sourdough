@@ -4,7 +4,7 @@ import struct
 import zlib
 
 W = H = 1024
-OUT = 6
+OUT = 7
 
 buf = bytearray(W * H * 3)
 
@@ -25,7 +25,7 @@ CREAM = (255, 241, 214)
 LOAF = (198, 120, 58)
 LOAF_LIGHT = (226, 154, 86)
 LOAF_DARK = (140, 78, 34)
-LOAF_TEXT = (94, 51, 24)
+LOAF_TEXT = (72, 37, 16)
 SMOKE = (238, 231, 219)
 SMOKE_RING = (247, 242, 232)
 SOOT = (104, 96, 84)
@@ -296,6 +296,9 @@ def draw_oven():
     fill_round_rect(196, 466, 354, 654, 14, (255, 138, 36))
     fill_round_rect(222, 492, 328, 628, 12, (255, 180, 78))
     fill_round_rect(248, 520, 302, 600, 10, (255, 217, 138))
+    # oven racks
+    thick_line(172, 545, 378, 545, (126, 52, 14), 6)
+    thick_line(172, 625, 378, 625, (126, 52, 14), 6)
     # handle
     thick_line(180, 402, 370, 402, DARK, 20)
     thick_line(184, 400, 366, 400, (112, 78, 60), 8)
@@ -319,32 +322,36 @@ def draw_counter():
 
 
 def draw_detector():
-    fill_round_rect(792 - 4, -10, 868 + 4, 60 + 4, 14, DARK)
-    fill_round_rect(792, -10, 868, 60, 14, METAL)
-    fill_rect(808, 40, 852, 78, METAL_LIGHT)
-    fill_ellipse(830, 125, 92 + OUT, 92 + OUT, DARK)
-    fill_ellipse(830, 125, 92, 92, SMOKE)
-    fill_ellipse(830, 125, 78, 78, SMOKE_RING)
+    fill_round_rect(786 - 4, -10, 870 + 4, 62 + 4, 14, DARK)
+    fill_round_rect(786, -10, 870, 62, 14, METAL)
+    fill_rect(804, 40, 852, 80, METAL_LIGHT)
+    fill_ellipse(828, 122, 100 + OUT, 100 + OUT, DARK)
+    fill_ellipse(828, 122, 100, 100, SMOKE)
+    fill_ellipse(828, 122, 85, 85, SMOKE_RING)
     # soot smudges
-    blend_ellipse(786, 176, 30, 18, SOOT, 0.50)
-    blend_ellipse(872, 150, 24, 14, SOOT, 0.45)
-    blend_ellipse(808, 196, 16, 10, SOOT, 0.50)
-    blend_ellipse(858, 92, 18, 10, SOOT, 0.40)
-    blend_ellipse(830, 205, 42, 12, SOOT, 0.30)
+    blend_ellipse(778, 180, 34, 20, SOOT, 0.55)
+    blend_ellipse(876, 150, 26, 15, SOOT, 0.50)
+    blend_ellipse(806, 202, 18, 11, SOOT, 0.55)
+    blend_ellipse(858, 88, 20, 11, SOOT, 0.45)
+    blend_ellipse(828, 210, 46, 13, SOOT, 0.35)
+    blend_ellipse(740, 150, 16, 24, SOOT, 0.45)
     # alarmed brows
-    thick_line(762, 82, 806, 70, DARK, 9)
-    thick_line(852, 70, 896, 82, DARK, 9)
+    thick_line(748, 78, 798, 64, DARK, 11)
+    thick_line(858, 64, 908, 78, DARK, 11)
     # wide eyes
-    for ex in (792, 866):
-        fill_ellipse(ex, 125, 34 + 6, 40 + 6, DARK)
-        fill_ellipse(ex, 125, 34, 40, (255, 255, 255))
+    for ex in (786, 870):
+        fill_ellipse(ex, 124, 38 + OUT, 44 + OUT, DARK)
+        fill_ellipse(ex, 124, 38, 44, (255, 255, 255))
     # pupils look down toward robot
-    for px in (786, 860):
-        fill_ellipse(px, 138, 12, 12, DARK)
-        fill_ellipse(px - 4, 134, 4, 4, (255, 255, 255))
+    for px in (780, 864):
+        fill_ellipse(px, 138, 13, 13, DARK)
+        fill_ellipse(px - 5, 133, 5, 5, (255, 255, 255))
     # worried open mouth
-    fill_ellipse(829, 181, 13 + 4, 17 + 4, DARK)
-    fill_ellipse(829, 181, 13, 17, (90, 52, 46))
+    fill_ellipse(828, 184, 14 + 4, 19 + 4, DARK)
+    fill_ellipse(828, 184, 14, 19, (90, 52, 46))
+    # alarm light
+    fill_ellipse(828, 54, 9, 9, DARK)
+    fill_ellipse(828, 54, 5, 5, (226, 64, 40))
 
 
 def draw_robot():
@@ -370,22 +377,25 @@ def draw_robot():
         (370, 600, 4), (400, 660, 3), (450, 700, 4), (500, 720, 3),
         (560, 710, 4), (610, 680, 3), (650, 630, 4), (665, 580, 3),
         (390, 620, 3), (630, 600, 3), (430, 760, 3), (590, 760, 3),
+        (330, 520, 3), (700, 520, 3), (312, 478, 3), (732, 478, 3),
+        (352, 402, 3), (672, 402, 3), (382, 342, 3), (645, 342, 3),
+        (420, 690, 3), (604, 690, 3), (472, 590, 3), (552, 590, 3),
     ]
     for x, y, r in speckles:
         fill_ellipse(x, y, r, r, FLOUR)
 
     # face
     # proud squint eye (closed upward arc)
-    arc(462, 448, 34, 200, 340, DARK, 13)
-    thick_line(438, 462, 454, 474, DARK, 9)
+    arc(462, 450, 38, 200, 340, DARK, 15)
+    thick_line(424, 456, 412, 468, DARK, 9)
     # happy round eye
-    fill_ellipse(566, 440, 24, 24, DARK)
-    fill_ellipse(559, 433, 8, 8, (255, 255, 255))
+    fill_ellipse(570, 442, 27, 27, DARK)
+    fill_ellipse(562, 434, 9, 9, (255, 255, 255))
     # small proud smile
-    arc(512, 498, 38, 20, 160, DARK, 10)
+    arc(512, 500, 44, 20, 160, DARK, 12)
     # blush
-    blend_ellipse(432, 505, 24, 14, (226, 142, 104), 0.35)
-    blend_ellipse(592, 505, 24, 14, (226, 142, 104), 0.35)
+    blend_ellipse(428, 508, 28, 16, (226, 142, 104), 0.40)
+    blend_ellipse(596, 508, 28, 16, (226, 142, 104), 0.40)
 
 
 def draw_apron():
@@ -398,8 +408,8 @@ def draw_apron():
     thick_line(452, 578, 436, 536, APRON, 12)
     thick_line(572, 578, 588, 536, APRON, 12)
     # BAKER text
-    tw = text_width("BAKER", 5)
-    draw_text(512 - tw // 2, 624, "BAKER", 5, CREAM)
+    tw = text_width("BAKER", 6, 0)
+    draw_text(512 - tw // 2, 628, "BAKER", 6, CREAM, 0)
 
 
 def draw_arms():
@@ -430,8 +440,8 @@ def draw_loaf():
     for x, y, r in ((432, 232, 5), (476, 214, 4), (540, 224, 5), (600, 250, 4)):
         fill_ellipse(x, y, r, r, FLOUR)
     # tiny loaf label
-    tw = text_width("no. 1", 4)
-    draw_text(512 - tw // 2, 318, "no. 1", 4, LOAF_TEXT)
+    tw = text_width("no. 1", 5, 0)
+    draw_text(512 - tw // 2, 312, "no. 1", 5, LOAF_TEXT, 0)
 
 
 def draw_hands():
@@ -499,6 +509,7 @@ def main():
     build()
     os.makedirs("/output", exist_ok=True)
     write_png("/output/entry.png")
+    print("BUILD-DONE")
 
 
 if __name__ == "__main__":
