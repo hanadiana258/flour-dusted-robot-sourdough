@@ -386,7 +386,8 @@ def draw_robot():
 
     # face
     # proud squint eye (closed upward arc)
-    arc(462, 450, 38, 200, 340, DARK, 15)
+    arc(462, 450, 38, 200, 340, DARK, 17)
+    arc(462, 450, 38, 246, 294, CREAM, 5)
     thick_line(424, 456, 412, 468, DARK, 9)
     # happy round eye
     fill_ellipse(570, 442, 27, 27, DARK)
