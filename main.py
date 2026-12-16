@@ -432,6 +432,9 @@ def draw_loaf():
     m = ellipse_mask(cx, cy, rx - 4, ry - 4, ang)
     thick_line(378, 252, 470, 205, LOAF_LIGHT, 16, m)
     thick_line(470, 205, 590, 215, LOAF_LIGHT, 16, m)
+    # deeper golden-brown shading along the lower crust
+    thick_line(410, 356, 512, 386, LOAF_DARK, 10, m)
+    thick_line(512, 386, 614, 356, LOAF_DARK, 10, m)
     # scoring lines
     for x0, y0, x1, y1 in ((432, 205, 412, 300),
                            (507, 190, 497, 305),
